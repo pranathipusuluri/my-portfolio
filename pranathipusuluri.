@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pranathi Pusuluri — Portfolio</title>
+  <meta name="description" content="Portfolio of Pranathi Pusuluri — HTML, CSS, Python, C language. Projects: Symptom Checker Chatbot, To-Do List, Basic Calculator" />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa6bd; --accent:#7c5cff; --glass: rgba(255,255,255,0.04);
+      --radius:16px; --container:1100px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#071028 0%, #081428 60%);color:#e6eef8;min-height:100vh;line-height:1.45}
+    .wrap{max-width:var(--container);margin:0 auto;padding:40px 20px}
+
+    header{position:sticky;top:14px;z-index:60}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;background:transparent;padding:10px;border-radius:14px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#00c2ff);display:grid;place-items:center;font-weight:700;color:#082232}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:10px;transition:all .18s}
+    nav a:hover, nav a.active{background:var(--glass);color:#fff}
+
+    /* Mobile */
+    .menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:10px}
+    @media (max-width:900px){nav ul{display:none} .menu-toggle{display:inline-flex}}
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:center;padding:40px 0}
+    .eyebrow{color:var(--accent);font-weight:600;margin-bottom:10px}
+    h1{font-size:clamp(28px,4vw,44px);margin:0 0 12px}
+    p.lead{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:10px}
+    .btn{background:linear-gradient(90deg,var(--accent),#00c2ff);color:#082232;padding:12px 16px;border-radius:12px;border:none;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:18px;backdrop-filter: blur(6px);box-shadow: 0 6px 24px rgba(2,8,23,0.6)}
+    .avatar{height:220px;border-radius:12px;background:linear-gradient(180deg,#112036, #0a1630);display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--muted)}
+    .quick{display:flex;gap:10px;margin-top:14px}
+    .chip{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted);font-weight:600}
+
+    section{padding:36px 0;border-top:1px solid rgba(255,255,255,0.02)}
+    h2{margin:0 0 18px;font-size:20px}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .skill{background:var(--card);padding:14px;border-radius:12px;text-align:center;box-shadow: 0 8px 30px rgba(2,8,23,0.6)}
+    .skill h3{margin:0 0 6px}
+    .skill p{color:var(--muted);font-size:13px;margin:0}
+    @media (max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)} .hero{grid-template-columns:1fr}}
+
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:16px;border-radius:12px;transition:transform .25s, box-shadow .25s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(3,8,20,0.6)}
+    .card img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card h4{margin:0 0 6px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03);color:var(--muted)}
+    @media (max-width:1100px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.projects{grid-template-columns:1fr}}
+
+    /* Contact */
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .contact-form input, .contact-form textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .contact-form textarea{grid-column:1/3;min-height:120px}
+    @media (max-width:700px){.contact-form{grid-template-columns:1fr} .contact-form textarea{grid-column:1/2}}
+
+    footer{padding:24px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    .decor{position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 30% 20%, rgba(124,92,255,0.18), transparent 20%), radial-gradient(circle at 70% 80%, rgba(0,194,255,0.12), transparent 20%);filter:blur(20px);pointer-events:none}
+
+    a:focus, button:focus, input:focus{outline:2px solid rgba(124,92,255,0.22);outline-offset:2px}
+
+  </style>
+</head>
+<body>
+  <div class="decor"></div>
+  <header class="wrap">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">PP</div>
+        <div>
+          <div style="font-weight:700">Pranathi Pusuluri</div>
+          <div style="font-size:13px;color:var(--muted)">Web · Python · C · Problem Solver</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" aria-expanded="false">Menu</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Hello - I am</div>
+        <h1>Pranathi Pusuluri</h1>
+        <p class="lead">Beginner developer focused on creating responsive web experiences and small ML-backed tools. I build small projects to learn and showcase skills in HTML, CSS, Python and C.</p>
+        <p class="lead">EMAIL:pranathipusuluri123@gmail.com linkedin:Pranathi Pusuluri</p>
+        <div class="cta">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Hire / Contact</a>
+        </div>
+
+        <div style="margin-top:26px">
+          <h2 style="font-size:16px;margin-bottom:8px">Quick facts</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <div class="chip">Location: India</div>
+            <div class="chip">Open to Junior Roles</div>
+            <div class="chip">Resume: downloadable</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Frontend & Python</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">I enjoy building clean UI and experimenting with small AI tools.</div>
+        </div>
+        <div class="quick" style="margin-top:10px">
+          <div class="chip">HTML & CSS</div>
+          <div class="chip">Python</div>
+          <div class="chip">C Language</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="reveal">
+      <h2>About me</h2>
+      <p style="color:var(--muted);max-width:70ch">I'm a beginner developer learning full-stack basics. I build small projects to practise programming fundamentals and web technologies. Currently learning to combine Python backends with simple frontends and experimenting with small ML/NLP projects like a symptom-checker chatbot.</p>
+    </section>
+
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill"><h3>HTML & CSS</h3><p>Responsive layouts, Flexbox, Grid, animations</p></div>
+        <div class="skill"><h3>JavaScript</h3><p>DOM, fetch API, small UI behaviour</p></div>
+        <div class="skill"><h3>Python</h3><p>Flask/FastAPI basics, data scripting</p></div>
+        <div class="skill"><h3>C Language</h3><p>Problem solving, basic algorithms</p></div>
+        <div class="skill"><h3>Tools</h3><p>VS Code, Git, Chrome DevTools</p></div>
+        <div class="skill"><h3>ML / NLP</h3><p>Small experiments — symptom-checker ideas</p></div>
+        <div class="skill"><h3>Databases</h3><p>SQLite / simple CRUD</p></div>
+        <div class="skill"><h3>Design</h3><p>Responsive & accessible UI</p></div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=Symptom+Checker" alt="Symptom Checker screenshot">
+          <h4>Symptom Checker Chatbot</h4>
+          <p style="color:var(--muted)">A small chatbot prototype that asks symptoms and suggests possible causes. Built as a frontend + Python backend idea.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">NLP</span></div>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=To-Do+List" alt="To-Do List screenshot">
+          <h4>To-Do List App</h4>
+          <p style="color:var(--muted)">A small CRUD to-do list with add/edit/delete and localStorage persistence.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span></div>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=Calculator" alt="Calculator screenshot">
+          <h4>Basic Calculator</h4>
+          <p style="color:var(--muted)">Simple arithmetic calculator built with JavaScript and keyboard support.</p>
+          <div class="tags"><span class="tag">JS</span><span class="tag">UI</span></div>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=C+Programs" alt="C programs screenshot">
+          <h4>C Language Examples</h4>
+          <p style="color:var(--muted)">Practice programs and problem solving exercises in C.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">Algorithms</span></div>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=Portfolio+Website" alt="Portfolio screenshot">
+          <h4>Portfolio Website</h4>
+          <p style="color:var(--muted)">This website — responsive, animated, and easy to extend.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        </article>
+
+        <article class="card">
+          <img src="https://via.placeholder.com/640x360.png?text=More+Projects" alt="More projects screenshot">
+          <h4>More mini-projects</h4>
+          <p style="color:var(--muted)">Small scripts, exercises and experiments for learning.</p>
+          <div class="tags"><span class="tag">Learning</span><span class="tag">Practice</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <p style="color:var(--muted);max-width:70ch">Want to work together? Send a message — this form is static (no backend). Replace the comment in the code to hook up an email service or your API.</p>
+
+      <form class="contact-form" onsubmit="handleContact(event)">
+        <input id="name" placeholder="Your name" required />
+        <input id="email" placeholder="Your email" type="email" required />
+        <textarea id="message" placeholder="Your message" required></textarea>
+        <button class="btn" type="submit" style="grid-column:1/3">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <strong>Pranathi Pusuluri</strong> — Built with ❤️ · <span style="color:var(--muted)">HTML • CSS • Python • C</span></div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link=>{
+      link.addEventListener('click',()=>{
+        document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+        link.classList.add('active');
+      })
+    })
+
+    const toggle = document.querySelector('.menu-toggle');
+    toggle && toggle.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav ul');
+      if(!nav) return;
+      const visible = getComputedStyle(nav).display !== 'none';
+      nav.style.display = visible ? 'none' : 'flex';
+      toggle.setAttribute('aria-expanded', (!visible).toString());
+    })
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries =>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }});
+    }, {threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message){ alert('Please fill all fields'); return }
+      alert('Thank you, '+name+" — message received (local demo). Replace this with your backend or email API to send it for real.");
+      e.target.reset();
+    }
+    document.querySelectorAll('.card').forEach(card=>{ card.tabIndex=0 })
+  </script>
+
+</body>
+</html>
